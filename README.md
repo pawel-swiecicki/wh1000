@@ -43,6 +43,12 @@ dotnet publish src/Wh1000.Tray -c Release --no-self-contained -o dist
 .\dist\Wh1000Tray.exe
 ```
 
+Instalator (Windows x64, bez potrzeby instalowania .NET) buduje skrypt poniżej. Potrzebny jest dodatkowo [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`). Wersję bierze z ostatniego tagu gita, a plik zapisuje w `dist-installer`.
+
+```powershell
+.\installer\build.ps1
+```
+
 Lewy przycisk na ikonie otwiera okno, prawy menu. Aplikacja łączy się, gdy słuchawki są połączone z komputerem.
 
 ## Wiersz poleceń
