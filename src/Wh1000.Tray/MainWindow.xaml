@@ -85,6 +85,8 @@
 
         <Expander x:Name="MoreSettings" Header="Więcej ustawień" Margin="0,14,0,0">
             <StackPanel>
+                <CheckBox x:Name="Dsee" Content="DSEE Extreme" Checked="OnDseeChanged" Unchecked="OnDseeChanged"
+                          ToolTip="Uzupełnia dźwięki utracone przy kompresji. Skraca czas pracy na baterii." />
                 <StackPanel x:Name="ChatPanel">
                     <CheckBox x:Name="ChatEnabled" Content="Speak-to-Chat" Checked="OnChatEnabledChanged" Unchecked="OnChatEnabledChanged"
                               ToolTip="Gdy zaczniesz mówić, słuchawki wstrzymają muzykę i przepuszczą dźwięk otoczenia." />

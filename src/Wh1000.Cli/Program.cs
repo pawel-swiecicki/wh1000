@@ -13,6 +13,7 @@ const string Usage = """
                                 bass, speech, manual, custom1, custom2
       eq set <CB> <400> <1k> <2.5k> <6.3k> <16k>
                                 Clear Bass i pasma, każde od -10 do 10
+      dsee [on|off]             pokaż, włącz lub wyłącz DSEE Extreme
       stc [on|off]              pokaż, włącz lub wyłącz Speak-to-Chat
       stc set <auto|high|low> <short|standard|long|never> [--voice]
                                 czułość, czas do powrotu muzyki, skupienie na głosie
@@ -56,6 +57,7 @@ bool ValidSpeakToChat()
 var valid = options.All(o => o == "--verbose" || (o == "--voice" && command is ("ambient" or "stc"))) && command switch
 {
     "eq" => ValidEqualizer(),
+    "dsee" => words.Length == 1 || (words.Length == 2 && words[1] is ("on" or "off")),
     "stc" => ValidSpeakToChat(),
     "poweroff" => words.Length == 1 || (words.Length == 2 && AutoPowerOffs.All.Any(a => a.Key == words[1])),
     "ambient" => words.Length == 1 || (words.Length == 2 && int.TryParse(words[1], out level) && level is >= 1 and <= 20),
@@ -84,6 +86,20 @@ try
         if (levels is not null ? !levels.SequenceEqual([equalizer.ClearBass, .. equalizer.Bands])
             : words.Length == 2 && equalizer.Preset != preset)
             throw new HeadphonesException("Słuchawki nie przyjęły zmiany korektora.");
+        return 0;
+    }
+
+    if (command == "dsee")
+    {
+        bool? wanted = words.Length == 2 ? words[1] == "on" : null;
+        if (wanted is { } w)
+        {
+            await headphones.SetDseeAsync(w);
+            await Task.Delay(300);
+        }
+        var actual = await headphones.GetDseeAsync();
+        Console.WriteLine(DescribeDsee(actual));
+        if ((wanted ?? actual) != actual) throw new HeadphonesException("Słuchawki nie przyjęły zmiany DSEE.");
         return 0;
     }
 
@@ -149,6 +165,7 @@ try
             else if (EqualizerState.Parse(p) is { } eq) Console.WriteLine($"{DateTime.Now:HH:mm:ss} {DescribeEqualizer(eq)}");
             else if (SpeakToChatConfig.ParseEnabled(p) is { } on) Console.WriteLine($"{DateTime.Now:HH:mm:ss} {DescribeSpeakToChat(on)}");
             else if (SpeakToChatConfig.Parse(p) is { } config) Console.WriteLine($"{DateTime.Now:HH:mm:ss} {DescribeSpeakToChatConfig(config)}");
+            else if (SonyHeadphones.ParseDsee(p) is { } dsee) Console.WriteLine($"{DateTime.Now:HH:mm:ss} {DescribeDsee(dsee)}");
             else if (AutoPowerOffs.Parse(p) is { } off) Console.WriteLine($"{DateTime.Now:HH:mm:ss} {DescribePowerOff(off)}");
             else if (SonyHeadphones.ParseBattery(p) is { } b) Console.WriteLine($"{DateTime.Now:HH:mm:ss} {DescribeBattery(b)}");
         };
@@ -173,6 +190,8 @@ static string DescribeSpeakToChatConfig(SpeakToChatConfig c) =>
     $"  czułość: {SpeakToChatConfig.Sensitivities.First(s => s.Value == c.Sensitivity).Name}, "
     + $"powrót muzyki: {SpeakToChatConfig.Timeouts.First(t => t.Value == c.Timeout).Name}, "
     + $"skupienie na głosie: {(c.FocusOnVoice ? "tak" : "nie")}";
+
+static string DescribeDsee(bool enabled) => $"DSEE Extreme: {(enabled ? "włączone" : "wyłączone")}";
 
 static string DescribePowerOff(AutoPowerOff value) =>
     $"Automatyczne wyłączanie: {AutoPowerOffs.All.First(a => a.Value == value).Name}";

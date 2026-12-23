@@ -17,6 +17,7 @@ sealed class HeadphonesController(Dispatcher dispatcher) : IDisposable
     public BatteryState? Battery { get; private set; }
     public SoundState? Sound { get; private set; }
     public EqualizerState? Equalizer { get; private set; }
+    public bool? Dsee { get; private set; }
     public bool? SpeakToChat { get; private set; }
     public SpeakToChatConfig? SpeakToChatConfig { get; private set; }
     public AutoPowerOff? AutoPowerOff { get; private set; }
@@ -66,6 +67,15 @@ sealed class HeadphonesController(Dispatcher dispatcher) : IDisposable
             await change(headphones);
             await Task.Delay(300);
             Equalizer = await headphones.GetEqualizerAsync();
+        });
+
+    public Task SetDseeAsync(bool enabled) =>
+        ExecuteAsync("Nie udało się zmienić DSEE", async headphones =>
+        {
+            await headphones.SetDseeAsync(enabled);
+            await Task.Delay(300);
+            Dsee = await headphones.GetDseeAsync();
+            ThrowIfRejected(Dsee == enabled);
         });
 
     public Task SetSpeakToChatAsync(bool enabled) =>
@@ -124,6 +134,7 @@ sealed class HeadphonesController(Dispatcher dispatcher) : IDisposable
                 Battery = null;
                 Sound = null;
                 Equalizer = null;
+                Dsee = null;
                 SpeakToChat = null;
                 SpeakToChatConfig = null;
                 AutoPowerOff = null;
@@ -148,6 +159,7 @@ sealed class HeadphonesController(Dispatcher dispatcher) : IDisposable
             else if (EqualizerState.Parse(p) is { } equalizer) Equalizer = equalizer;
             else if (Wh1000.SpeakToChatConfig.ParseEnabled(p) is { } enabled) SpeakToChat = enabled;
             else if (Wh1000.SpeakToChatConfig.Parse(p) is { } config) SpeakToChatConfig = config;
+            else if (SonyHeadphones.ParseDsee(p) is { } dsee) Dsee = dsee;
             else if (AutoPowerOffs.Parse(p) is { } powerOff) AutoPowerOff = powerOff;
             else if (SonyHeadphones.ParseBattery(p) is { } battery) Battery = battery;
             else return;
@@ -158,6 +170,7 @@ sealed class HeadphonesController(Dispatcher dispatcher) : IDisposable
         ApplySound(await headphones.GetSoundAsync());
         // Brak odpowiedzi na jedno z ustawień nie może blokować reszty sterowania.
         await TryReadAsync(async () => Equalizer = await headphones.GetEqualizerAsync());
+        await TryReadAsync(async () => Dsee = await headphones.GetDseeAsync());
         await TryReadAsync(async () => SpeakToChat = await headphones.GetSpeakToChatEnabledAsync());
         await TryReadAsync(async () => SpeakToChatConfig = await headphones.GetSpeakToChatConfigAsync());
         await TryReadAsync(async () => AutoPowerOff = await headphones.GetAutoPowerOffAsync());

@@ -174,6 +174,14 @@ public sealed class SonyHeadphones : IDisposable
     public Task SetAutoPowerOffAsync(AutoPowerOff value) =>
         SendAsync([0xF8, 0x04, 0x01, (byte)((ushort)value >> 8), (byte)value]);
 
+    public async Task<bool> GetDseeAsync() =>
+        ParseDsee(await RequestAsync([0xE6, 0x02], p => p[0] == 0xE7 && ParseDsee(p) is not null))!.Value;
+
+    public Task SetDseeAsync(bool enabled) => SendAsync([0xE8, 0x02, 0x00, enabled ? (byte)1 : (byte)0]);
+
+    public static bool? ParseDsee(byte[] p) =>
+        p.Length == 4 && p[0] is (0xE7 or 0xE9) && p[1] == 0x02 && p[3] <= 1 ? p[3] == 1 : null;
+
     public static BatteryState? ParseBattery(byte[] p) =>
         p.Length >= 4 && p[0] is 0x11 or 0x13 && p[1] == 0x00 ? new(p[2], p[3] == 1) : null;
 

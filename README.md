@@ -13,6 +13,7 @@ Nieoficjalna aplikacja Windows do sterowania słuchawkami Sony WH-1000XM4. Dzia�
 - poziom baterii na ikonie w zasobniku
 - redukcja hałasu, redukcja szumu wiatru, dźwięk otoczenia (poziom 1–20, skupienie na głosie)
 - korektor: presety, pięć pasm i Clear Bass
+- DSEE Extreme
 - Speak-to-Chat: czułość, czas powrotu muzyki, skupienie na głosie
 - automatyczne wyłączanie po zdjęciu słuchawek
 - skróty globalne: `Ctrl+Alt+F9` redukcja hałasu, `Ctrl+Alt+F10` dźwięk otoczenia, `Ctrl+Alt+F11` wyłączone
@@ -57,6 +58,7 @@ dotnet run --project src/Wh1000.Cli -- status
 | `ambient 12 --voice` | dźwięk otoczenia z poziomem i skupieniem na głosie |
 | `eq`, `eq vocal` | pokaż korektor, wybierz preset |
 | `eq set 3 -2 0 1 2 4` | Clear Bass i pięć pasm, od -10 do 10 |
+| `dsee on`, `dsee off` | DSEE Extreme |
 | `stc on`, `stc set high long --voice` | Speak-to-Chat |
 | `poweroff removed`, `poweroff never` | automatyczne wyłączanie |
 | `monitor` | zmiany na żywo |

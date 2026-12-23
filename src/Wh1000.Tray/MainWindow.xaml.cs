@@ -164,7 +164,9 @@ public partial class MainWindow : Window
         var powerOff = _controller.AutoPowerOff;
         static Visibility VisibleIf(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
 
-        MoreSettings.Visibility = VisibleIf(chat is not null || powerOff is not null);
+        MoreSettings.Visibility = VisibleIf(_controller.Dsee is not null || chat is not null || powerOff is not null);
+        Dsee.Visibility = VisibleIf(_controller.Dsee is not null);
+        Dsee.IsChecked = _controller.Dsee == true;
         ChatPanel.Visibility = VisibleIf(chat is not null);
         ChatEnabled.IsChecked = chat == true;
         ChatConfigPanel.Visibility = VisibleIf(config is not null);
@@ -177,6 +179,11 @@ public partial class MainWindow : Window
         }
         PowerOff.Visibility = VisibleIf(powerOff is not null);
         PowerOff.IsChecked = powerOff == AutoPowerOff.WhenTakenOff;
+    }
+
+    void OnDseeChanged(object sender, RoutedEventArgs e)
+    {
+        if (!_refreshing) _ = _controller.SetDseeAsync(Dsee.IsChecked == true);
     }
 
     // Checked/Unchecked zamiast Click, bo czytniki ekranu zmieniają stan bez zdarzenia Click.
