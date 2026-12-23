@@ -18,15 +18,22 @@ Nieoficjalna aplikacja Windows do sterowania słuchawkami Sony WH-1000XM4. Dzia�
 - skróty globalne: `Ctrl+Alt+F9` redukcja hałasu, `Ctrl+Alt+F10` dźwięk otoczenia, `Ctrl+Alt+F11` wyłączone
 - uruchamianie razem z Windows (menu pod prawym przyciskiem na ikonie)
 
+## Pobieranie
+
+Gotowa aplikacja (Windows x64) jest w [najnowszym wydaniu](https://github.com/pawel-swiecicki/wh1000/releases/latest). Rozpakuj archiwum w stałe miejsce i uruchom `Wh1000Tray.exe`. Nie trzeba instalować .NET.
+
+Plik nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.
+
 ## Wymagania
 
 - Windows 10 2004 lub nowszy (testowane tylko na Windows 11)
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) do zbudowania, do samego uruchamiania wystarczy .NET 10 Desktop Runtime
 - słuchawki WH-1000XM4 sparowane z komputerem (testowane z firmware 2.6.0)
 
 Inne modele nie są obsługiwane.
 
-## Budowanie i uruchamianie
+## Budowanie ze źródeł
+
+Potrzebny jest [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
 git clone https://github.com/pawel-swiecicki/wh1000.git
