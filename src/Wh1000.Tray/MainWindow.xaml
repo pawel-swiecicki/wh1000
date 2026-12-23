@@ -33,54 +33,56 @@
                 <TextBlock Text="Korektor" FontWeight="SemiBold" VerticalAlignment="Center" Width="92" />
                 <ComboBox x:Name="Preset" SelectionChanged="OnPresetChanged" AutomationProperties.Name="Preset korektora" />
             </DockPanel>
-            <UniformGrid Columns="5" Margin="0,10,0,0">
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Bottom" Text="400" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
-                    <TextBlock x:Name="Band0Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
-                    <Slider x:Name="Band0" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
-                            Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
-                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
-                            AutomationProperties.Name="Pasmo 400 Hz" />
+            <StackPanel x:Name="EqualizerLevels">
+                <UniformGrid Columns="5" Margin="0,10,0,0">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Bottom" Text="400" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+                        <TextBlock x:Name="Band0Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
+                        <Slider x:Name="Band0" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
+                                Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                                IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
+                                AutomationProperties.Name="Pasmo 400 Hz" />
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Bottom" Text="1k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+                        <TextBlock x:Name="Band1Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
+                        <Slider x:Name="Band1" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
+                                Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                                IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
+                                AutomationProperties.Name="Pasmo 1 kHz" />
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Bottom" Text="2,5k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+                        <TextBlock x:Name="Band2Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
+                        <Slider x:Name="Band2" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
+                                Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                                IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
+                                AutomationProperties.Name="Pasmo 2,5 kHz" />
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Bottom" Text="6,3k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+                        <TextBlock x:Name="Band3Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
+                        <Slider x:Name="Band3" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
+                                Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                                IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
+                                AutomationProperties.Name="Pasmo 6,3 kHz" />
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Bottom" Text="16k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+                        <TextBlock x:Name="Band4Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
+                        <Slider x:Name="Band4" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
+                                Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                                IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
+                                AutomationProperties.Name="Pasmo 16 kHz" />
+                    </DockPanel>
+                </UniformGrid>
+                <DockPanel Margin="0,10,0,0">
+                    <TextBlock Text="Clear Bass" Width="92" VerticalAlignment="Center" />
+                    <TextBlock x:Name="ClearBassText" DockPanel.Dock="Right" Width="28" TextAlignment="Right" VerticalAlignment="Center" />
+                    <Slider x:Name="ClearBass" Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged" AutomationProperties.Name="Clear Bass" />
                 </DockPanel>
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Bottom" Text="1k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
-                    <TextBlock x:Name="Band1Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
-                    <Slider x:Name="Band1" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
-                            Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
-                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
-                            AutomationProperties.Name="Pasmo 1 kHz" />
-                </DockPanel>
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Bottom" Text="2,5k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
-                    <TextBlock x:Name="Band2Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
-                    <Slider x:Name="Band2" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
-                            Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
-                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
-                            AutomationProperties.Name="Pasmo 2,5 kHz" />
-                </DockPanel>
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Bottom" Text="6,3k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
-                    <TextBlock x:Name="Band3Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
-                    <Slider x:Name="Band3" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
-                            Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
-                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
-                            AutomationProperties.Name="Pasmo 6,3 kHz" />
-                </DockPanel>
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Bottom" Text="16k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
-                    <TextBlock x:Name="Band4Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
-                    <Slider x:Name="Band4" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
-                            Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
-                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
-                            AutomationProperties.Name="Pasmo 16 kHz" />
-                </DockPanel>
-            </UniformGrid>
-            <DockPanel Margin="0,10,0,0">
-                <TextBlock Text="Clear Bass" Width="92" VerticalAlignment="Center" />
-                <TextBlock x:Name="ClearBassText" DockPanel.Dock="Right" Width="28" TextAlignment="Right" VerticalAlignment="Center" />
-                <Slider x:Name="ClearBass" Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
-                        IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged" AutomationProperties.Name="Clear Bass" />
-            </DockPanel>
+            </StackPanel>
         </StackPanel>
 
         <Expander x:Name="MoreSettings" Header="Więcej ustawień" Margin="0,14,0,0">

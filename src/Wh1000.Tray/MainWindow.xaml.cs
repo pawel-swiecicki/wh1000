@@ -130,6 +130,7 @@ public partial class MainWindow : Window
         if (_equalizerTimer.IsEnabled || ClearBass.IsMouseCaptureWithin || _bands.Any(b => b.IsMouseCaptureWithin)) return;
 
         Preset.SelectedIndex = EqualizerState.Presets.Select(p => p.Preset).ToList().IndexOf(equalizer.Preset);
+        EqualizerLevels.Visibility = equalizer.Preset == EqualizerPreset.Off ? Visibility.Collapsed : Visibility.Visible;
         ClearBass.Value = equalizer.ClearBass;
         for (var i = 0; i < _bands.Length; i++) _bands[i].Value = equalizer.Bands[i];
         ShowEqualizerValues();
