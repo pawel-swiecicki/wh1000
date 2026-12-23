@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Wh1000.Cli/Wh1000.Cli.csproj" />
+    <Project Path="src/Wh1000.Core/Wh1000.Core.csproj" />
+    <Project Path="src/Wh1000.Tray/Wh1000.Tray.csproj" />
+  </Folder>
+</Solution>

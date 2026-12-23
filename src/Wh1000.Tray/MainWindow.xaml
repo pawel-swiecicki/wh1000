@@ -1,0 +1,111 @@
+<Window x:Class="Wh1000.Tray.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WH-1000XM4" Width="320" SizeToContent="Height"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="20">
+        <DockPanel>
+            <TextBlock x:Name="BatteryText" DockPanel.Dock="Right" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock Text="WH-1000XM4" FontSize="18" FontWeight="SemiBold" />
+        </DockPanel>
+        <TextBlock x:Name="StatusText" Margin="0,2,0,10" Opacity="0.7" TextWrapping="Wrap" />
+        <ProgressBar x:Name="BatteryBar" Height="4" Maximum="100" AutomationProperties.Name="Poziom baterii" />
+
+        <StackPanel x:Name="Controls" Margin="0,14,0,0">
+            <RadioButton x:Name="NoiseCancelling" Content="Redukcja hałasu" Checked="OnModeChecked" />
+            <RadioButton x:Name="WindReduction" Content="Redukcja szumu wiatru" Checked="OnModeChecked" />
+            <RadioButton x:Name="Ambient" Content="Dźwięk otoczenia" Checked="OnModeChecked" />
+            <StackPanel x:Name="AmbientPanel" Margin="28,2,0,6">
+                <DockPanel>
+                    <TextBlock x:Name="LevelText" DockPanel.Dock="Right" Width="24" TextAlignment="Right" VerticalAlignment="Center" />
+                    <Slider x:Name="Level" Minimum="1" Maximum="20" SmallChange="1" LargeChange="2"
+                            TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="OnLevelChanged"
+                            AutomationProperties.Name="Poziom dźwięku otoczenia" />
+                </DockPanel>
+                <CheckBox x:Name="VoiceFocus" Content="Skupienie na głosie" Checked="OnFocusChanged" Unchecked="OnFocusChanged" />
+            </StackPanel>
+            <RadioButton x:Name="Off" Content="Wyłączone" Checked="OnModeChecked" />
+        </StackPanel>
+
+        <StackPanel x:Name="EqualizerPanel" Margin="0,12,0,0">
+            <DockPanel>
+                <TextBlock Text="Korektor" FontWeight="SemiBold" VerticalAlignment="Center" Width="92" />
+                <ComboBox x:Name="Preset" SelectionChanged="OnPresetChanged" AutomationProperties.Name="Preset korektora" />
+            </DockPanel>
+            <UniformGrid Columns="5" Margin="0,10,0,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Text="400" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="Band0Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
+                    <Slider x:Name="Band0" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
+                            Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
+                            AutomationProperties.Name="Pasmo 400 Hz" />
+                </DockPanel>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Text="1k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="Band1Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
+                    <Slider x:Name="Band1" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
+                            Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
+                            AutomationProperties.Name="Pasmo 1 kHz" />
+                </DockPanel>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Text="2,5k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="Band2Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
+                    <Slider x:Name="Band2" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
+                            Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
+                            AutomationProperties.Name="Pasmo 2,5 kHz" />
+                </DockPanel>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Text="6,3k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="Band3Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
+                    <Slider x:Name="Band3" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
+                            Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
+                            AutomationProperties.Name="Pasmo 6,3 kHz" />
+                </DockPanel>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Text="16k" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="Band4Text" DockPanel.Dock="Top" FontSize="12" HorizontalAlignment="Center" />
+                    <Slider x:Name="Band4" Orientation="Vertical" Height="100" HorizontalAlignment="Center"
+                            Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                            IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged"
+                            AutomationProperties.Name="Pasmo 16 kHz" />
+                </DockPanel>
+            </UniformGrid>
+            <DockPanel Margin="0,10,0,0">
+                <TextBlock Text="Clear Bass" Width="92" VerticalAlignment="Center" />
+                <TextBlock x:Name="ClearBassText" DockPanel.Dock="Right" Width="28" TextAlignment="Right" VerticalAlignment="Center" />
+                <Slider x:Name="ClearBass" Minimum="-10" Maximum="10" SmallChange="1" LargeChange="2" TickFrequency="1"
+                        IsSnapToTickEnabled="True" ValueChanged="OnEqualizerChanged" AutomationProperties.Name="Clear Bass" />
+            </DockPanel>
+        </StackPanel>
+
+        <Expander x:Name="MoreSettings" Header="Więcej ustawień" Margin="0,14,0,0">
+            <StackPanel>
+                <StackPanel x:Name="ChatPanel">
+                    <CheckBox x:Name="ChatEnabled" Content="Speak-to-Chat" Checked="OnChatEnabledChanged" Unchecked="OnChatEnabledChanged"
+                              ToolTip="Gdy zaczniesz mówić, słuchawki wstrzymają muzykę i przepuszczą dźwięk otoczenia." />
+                    <StackPanel x:Name="ChatConfigPanel" Margin="0,0,0,12">
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="Czułość" Width="92" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            <ComboBox x:Name="ChatSensitivity" SelectionChanged="OnChatConfigChanged" AutomationProperties.Name="Czułość" />
+                        </DockPanel>
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="Powrót muzyki" Width="92" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            <ComboBox x:Name="ChatTimeout" SelectionChanged="OnChatConfigChanged" AutomationProperties.Name="Powrót muzyki" />
+                        </DockPanel>
+                        <CheckBox x:Name="ChatVoice" Content="Skupienie na głosie" Margin="0,6,0,0" Checked="OnChatConfigChanged" Unchecked="OnChatConfigChanged" />
+                    </StackPanel>
+                </StackPanel>
+                <CheckBox x:Name="PowerOff" Content="Wyłączaj po zdjęciu słuchawek" Checked="OnPowerOffChanged" Unchecked="OnPowerOffChanged" />
+            </StackPanel>
+        </Expander>
+
+        <TextBlock x:Name="ErrorText" Margin="0,8,0,0" Foreground="#D13438" TextWrapping="Wrap" />
+        <TextBlock x:Name="HotkeysText" Margin="0,12,0,0" FontSize="12" Opacity="0.7" />
+    </StackPanel>
+    </ScrollViewer>
+</Window>
