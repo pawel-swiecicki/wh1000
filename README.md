@@ -21,7 +21,7 @@ Nieoficjalna aplikacja Windows do sterowania słuchawkami Sony WH-1000XM4. Dzia�
 
 ## Pobieranie
 
-Gotowa aplikacja (Windows x64) jest w [najnowszym wydaniu](https://github.com/pawel-swiecicki/wh1000/releases/latest). Rozpakuj archiwum w stałe miejsce i uruchom `Wh1000Tray.exe`. Nie trzeba instalować .NET.
+Instalator (Windows x64) jest w [najnowszym wydaniu](https://github.com/pawel-swiecicki/wh1000/releases/latest): pobierz `Wh1000-<wersja>-setup.exe` i uruchom. Nie trzeba instalować .NET ani mieć uprawnień administratora, bo aplikacja instaluje się tylko dla bieżącego użytkownika. Instalator może od razu włączyć uruchamianie razem z Windows. Nowszą wersję instaluje się tak samo, na miejsce starej. Odinstalowanie jest w Ustawieniach, w Aplikacjach.
 
 Plik nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.
 
